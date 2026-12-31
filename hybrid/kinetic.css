@@ -1,0 +1,80 @@
+body{--paper:#0e0e11;--ink:#f4f1eb;--accent:#987cff}
+body.invert{--paper:#f3f1e9;--ink:#141318;--accent:#5d38e6}
+html{scroll-padding-top:85px}
+header{padding:10px 3vw;display:grid;grid-template-columns:1fr auto 1fr;border-color:#8884;background:color-mix(in srgb,var(--paper) 84%,transparent)}
+header b{font:bold 24px Arial}header span{color:var(--accent)}
+header nav,header div{display:flex;gap:3px;flex-wrap:nowrap}
+header div{justify-content:flex-end}
+header nav{border:1px solid #8886;border-radius:40px;padding:4px}
+header a,header button,#play button,.mail button,.mail a:not(#email){font:600 14px Arial;text-decoration:none;padding:11px 15px;border-radius:32px;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+header a:hover,#play button:hover{background:#8883;color:inherit}
+header a[data-active],#filters button[aria-pressed=true]{background:#6337ef;color:white}
+header button,#play button,.mail button{border:1px solid #8887}
+#os,.mail button{background:var(--ink);color:var(--paper)}
+#entry,#work,#play,#contact{background:#0d0d10;color:#f4f1eb;--accent:#987cff;border-color:#ffffff25}
+#entry{background:radial-gradient(ellipse at 75% 40%,#321c6599,transparent 54%),#0d0d10}
+.hero{background-image:radial-gradient(#86869842 1px,transparent 1px);background-position:center}
+.herofoot,.facts button{border-color:#8886}
+.hero h1 .word:nth-child(2)>span{animation-delay:.17s}
+.hero h1 .word:nth-child(3)>span{animation-delay:.34s}
+#work{scroll-margin-top:-85px}
+.pin{background:radial-gradient(ellipse at 50% 55%,#271a4b77,transparent 60%)}
+.folio{width:min(620px,72vw)}
+.folio>button{background:radial-gradient(240px circle at var(--x,25%) var(--y,0%),#896aff30,transparent),#18181d;color:#f7f6fa;border:1px solid #ffffff26;min-height:264px}
+.folio .print{position:relative;overflow:hidden;background:radial-gradient(circle at center,color-mix(in srgb,var(--tone) 40%,#1a1323),#100c1d 77%)}
+.print:before,.print:after{content:"";position:absolute;width:155%;aspect-ratio:1;border-radius:41%;border:1px solid var(--tone);box-shadow:0 0 0 16px #ffffff0a,0 0 0 32px #ffffff09,0 0 0 48px #ffffff08;animation:turn 16s linear infinite}
+.print:after{width:74%;animation:turn 9s linear infinite reverse}
+@keyframes turn{to{transform:rotate(1turn)}}
+.print svg{width:65%;position:relative;z-index:1;stroke:var(--tone);filter:drop-shadow(0 0 10px #0008)}
+.caption{gap:12px}.caption small{color:var(--tone)}.caption>span{color:#c1becd}
+.caption i{font:12px monospace;color:#d7ceff}
+.caption b{background:#f4f1eb;color:#161419;align-self:flex-start;padding:10px 15px;border-radius:24px;text-decoration:none}
+#study .demo pre{background:#8882}
+.tooltop,footer{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3vw}
+.tooltop h3,footer h2{margin:20px 0;font:950 clamp(42px,6.3vw,115px)/.93 Impact,"Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.05em}
+.tooltop em,footer em{font-style:normal;color:#9475ff}
+.tooltop>div{text-align:right}#play button{margin:3px}
+.arena,.buddy,.mail,.links a{border:1px solid #ffffff24;border-radius:22px;background:#16161b}
+.arena,.buddy{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,#5835d96b,transparent 50%),radial-gradient(#ffffff12 1px,transparent 1px) 0 0/20px 20px,#141418}
+.arena{margin-top:24px}.arena small,#total{position:absolute;top:14px;left:18px;color:#aaa6b9;font:11px monospace;pointer-events:none}
+#total{left:auto;right:18px}
+#physics{height:clamp(400px,56vh,620px);background:transparent;border:none;margin:0;cursor:grab}
+#physics:active,#character:active{cursor:grabbing}
+footer>div{min-width:0}
+.mail{padding:22px}.mail button{background:#f3f1eb;color:#18171e}
+#email{display:block;font-size:clamp(15px,2.1vw,36px);letter-spacing:-.045em;text-decoration:none;margin-bottom:24px;overflow-wrap:anywhere}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.links a{text-decoration:none;padding:25px 16px;transition:transform .3s,background .3s}
+.links a:hover,.links a:focus-visible{transform:translateY(-5px);background:#5031ba}
+.buddy{text-align:center}
+#character{width:100%;display:block;padding:0;cursor:grab;touch-action:none;border:0;background:none}
+#character svg{width:100%;max-height:53vh;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+#eyes rect{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,97%,100%{transform:scaleY(1)}95%{transform:scaleY(.06)}}
+.mood{display:flex;justify-content:center;align-items:center;gap:14px}
+meter{width:36%;height:22px}meter::-webkit-meter-optimum-value{background:#906aff}
+#character-status{color:#b4afc6;font:13px monospace;padding:0 10px 12px}
+@media(max-width:1050px){
+header{grid-template-columns:auto 1fr;gap:6px}header nav{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%;overflow:auto}
+header a,header button{font-size:12px;padding:8px 10px}
+html{scroll-padding-top:105px}#work{scroll-margin-top:-105px}
+}
+@media(max-width:720px){
+.tooltop,footer{grid-template-columns:1fr;gap:18px}.tooltop>div{text-align:left}
+.folio{width:min(82vw,370px)}.folio>button{min-height:314px}
+.caption{gap:8px;padding:15px}.caption i{font-size:11px}
+header nav{width:100%;justify-content:space-between}header a{padding:7px 6px;font-size:11px}
+#play button,.mail button,.mail a:not(#email){font-size:12px;padding:10px}
+.mail{padding:15px}#physics{height:430px}
+header{display:flex;flex-wrap:wrap}header nav{order:3}
+}
+@media(max-height:640px){.pin>p{font-size:32px}.pin h2{display:none}#exhibits{margin:14px 0}}
+@media(prefers-reduced-motion:reduce){#character svg,#eyes rect,.print:before,.print:after{animation:none}}
+.entry .orb{background:radial-gradient(circle at 30% 20%,#e2d7ff,#8359ff 36%,#341482 69%,#0c0820);box-shadow:0 0 90px #673aff66}
+.entry .entry-options button:hover{border-color:#9f8cff}
+.entry .entry-options button:focus-visible{outline-color:#9885ff}
+.entry h2 span,.entry .mini-web span{color:#9d83ff}
+#play button:active,.mail button:active{transform:scale(.96)}
+#work .folio button:focus-visible{outline-color:#aa96ff}
+@media(max-width:720px) and (min-height:551px) and (max-height:670px){.pin{padding-top:55px}.folio>button{grid-template-rows:78px auto;min-height:285px}.print svg{height:72px}}
