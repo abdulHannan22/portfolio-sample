@@ -1,9 +1,15 @@
 {
-  "version": 2,
+  "redirects": [
+    {
+      "source": "/portfolio.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
-      "destination": "/portfolio.html"
+      "destination": "/hybrid/index.html"
     }
   ]
 }
