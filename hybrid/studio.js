@@ -1,0 +1,19 @@
+(()=>{const q=s=>document.querySelector(s);const icons={About:"◉",Projects:"▣",Terminal:"⌘",Resume:"▤",Settings:"⚙",Activity:"▥",Contact:"✉",Lab:"⚗"};const apps=q("#apps"),dock=q("#dock"),windows=q("#windows");function decorate(b){const name=b.textContent.replace(".app","");b.replaceChildren();const icon=document.createElement("span");icon.className="app-icon";icon.textContent=icons[name]||"◇";b.append(icon,document.createTextNode(name));}Array.from(apps.children).forEach(decorate);for(const name of ["Activity","Contact","Lab"]){const b=document.createElement("button");b.textContent=name;b.onclick=()=>{windowApp(name);const w=windows.lastElementChild;if(name==="Lab"){
+ const content=w.querySelector(".content");
+ const menu=document.createElement("div"),output=document.createElement("div");
+ content.replaceChildren(menu,output);
+ projects.forEach(([title,summary],i)=>{
+   const btn=document.createElement("button");
+   btn.textContent=title;
+   btn.onclick=()=>{
+     for(const item of menu.children)item.setAttribute("aria-pressed",String(item===btn));
+     const heading=document.createElement("p"),panel=document.createElement("div");
+     heading.textContent=summary;
+     output.replaceChildren(heading,panel);
+     demos[i](panel);
+   };
+   menu.append(btn);
+ });
+ menu.firstElementChild.click();
+}
+if(name==="Activity"){w.querySelector(".content").innerHTML='<h2>Developer activity</h2><p>1,000+ DSA problems · Rank 1 in semester 5</p><a href="https://github.com/abdulHannan22">GitHub activity ↗</a><a href="https://leetcode.com/u/abd_hannan/">LeetCode ↗</a>'}if(name==="Contact"){w.querySelector(".content").innerHTML='<h2>Connect with Abdul</h2><a href="mailto:abdulhannandheriwala@gmail.com">Email ↗</a><a href="https://github.com/abdulHannan22">GitHub ↗</a>'}};decorate(b);apps.append(b)}function sync(){dock.replaceChildren();for(const w of windows.children){if(!w.dataset.enhanced){w.dataset.enhanced="1";const bar=w.querySelector(".titlebar"),close=bar.querySelector("button");const min=document.createElement("button"),max=document.createElement("button");min.textContent="−";max.textContent="□";min.setAttribute("aria-label","Minimize");max.setAttribute("aria-label","Maximize");min.onclick=()=>{w.classList.add("minimized");sync()};max.onclick=()=>w.classList.toggle("maximized");bar.insertBefore(min,close);bar.insertBefore(max,close);bar.ondblclick=e=>{if(!e.target.closest("button"))w.classList.toggle("maximized")}}const b=document.createElement("button");b.textContent=w.querySelector("b").textContent;b.className=w.classList.contains("minimized")?"":"active";b.onclick=()=>{w.classList.toggle("minimized");w.style.zIndex=++z;sync()};dock.append(b)}}new MutationObserver(sync).observe(windows,{childList:true});q("#launcher").onclick=()=>{apps.hidden=!apps.hidden;apps.style.display=apps.hidden?"none":"grid"};let booted=false;const old=q("#os").onclick;q("#os").onclick=()=>{old();if(!booted){booted=true;q("#boot-screen").hidden=false;setTimeout(()=>{q("#boot-screen").hidden=true;windowApp("About")},1100)}};setInterval(()=>q("#clock").textContent=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}),1000);const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll(".facts,#skills,#play").forEach(el=>{el.classList.add("reveal-ready");observer.observe(el)});document.querySelectorAll(".entry-options button").forEach(b=>{b.addEventListener("pointermove",e=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=b.getBoundingClientRect();b.style.transform="perspective(800px) rotateY("+((e.clientX-r.left)/r.width-.5)*9+"deg) rotateX("+(-((e.clientY-r.top)/r.height-.5)*9)+"deg) translateY(-5px)"});b.addEventListener("pointerleave",()=>b.style.transform="")});})();
