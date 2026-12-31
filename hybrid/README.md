@@ -1,0 +1,3 @@
+# Beyond the Code
+
+Run from repository root: `python -m http.server 5500`, then open `/hybrid/`. This branch is isolated from production. Editorial mode, OS windows, four local simulations, architecture selector, physics tokens, optional audio and illustrated character are included. The demos are educational and do not call real services. GitHub graph uses a third-party endpoint. Type `hannan` outside input fields for an Easter egg. Browser QA and deployment are required before merging.
