@@ -2,6 +2,9 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const header=$("header");
+function fit(){document.documentElement.style.setProperty("--bar",header.offsetHeight+"px")}
+fit();new ResizeObserver(fit).observe(header);
 const links=all("header nav a");
 function highlight(){
  const active=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.4).pop()||links[0];
@@ -15,7 +18,7 @@ const appear=new IntersectionObserver(entries=>entries.forEach(({target,isInters
  if(!reduced.matches)target.animate([{opacity:0,transform:"translateY(32px) rotate(-2deg)"},{opacity:1,transform:"none"}],{duration:700,delay:65*[...target.parentElement.children].indexOf(target),easing:"cubic-bezier(.18,.85,.2,1)",fill:"backwards"});
 }));
 all(".timeline article,.intro-grid>*,.tooltop>*,.links a,.mail,.buddy").forEach(el=>appear.observe(el));
-const stacks=["Prisma · PostgreSQL · Gemini","React · Node.js · MongoDB","TypeScript · Redis · Prisma","Python · FAISS · LangChain"];
+const stacks=["Prisma · PostgreSQL · Gemini","React · Node.js · MongoDB","TypeScript · Redis · Prisma","Python · FAISS · LangChain","TypeScript · Zustand · Gemini","BullMQ · Redis · Express","React · Prisma · Express","React · MongoDB · Node.js"];
 all(".folio button").forEach((b,i)=>{
  const tag=document.createElement("i");tag.textContent=stacks[i];b.querySelector(".caption b").before(tag);
  b.addEventListener("pointermove",e=>{
